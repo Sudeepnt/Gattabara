@@ -1,0 +1,17 @@
+{
+  "name": "Gattabara",
+  "short_name": "Gattabara",
+  "description": "A polished iPhone-first Gattabara client demo.",
+  "display": "standalone",
+  "background_color": "#101a33",
+  "theme_color": "#101a33",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

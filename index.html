@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#101a33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gattabara">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
+  <link rel="stylesheet" href="styles.css?v=20260809-36">
+  <title>Gattabara</title>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="fabric-glow"></div>
+    <div id="underwaterEffects" class="underwater-effects" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="match-hud" aria-label="Players and latest rolls">
+        <div class="player-card human-card">
+          <span class="player-token human-token"></span>
+          <span class="player-info"><strong>You</strong><span id="humanRollBadge">-</span></span>
+        </div>
+        <div class="versus-badge">VS</div>
+        <div class="player-card bot-card">
+          <span class="player-info"><strong>Bot Bora</strong><span id="botRollBadge">-</span></span>
+          <span class="player-token bot-token"></span>
+        </div>
+      </div>
+      <div class="settings-wrap">
+        <button id="settingsButton" class="settings-button" type="button" aria-label="Open settings" aria-expanded="false" aria-controls="settingsMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm8.2 4.9v-2.6l-2.3-.8a7 7 0 0 0-.6-1.4l1-2.2-1.9-1.9-2.2 1a7 7 0 0 0-1.4-.6L12 2.5H9.4l-.8 2.3a7 7 0 0 0-1.4.6l-2.2-1-1.9 1.9 1 2.2a7 7 0 0 0-.6 1.4l-2.3.8v2.6l2.3.8a7 7 0 0 0 .6 1.4l-1 2.2L5 19.6l2.2-1a7 7 0 0 0 1.4.6l.8 2.3H12l.8-2.3a7 7 0 0 0 1.4-.6l2.2 1 1.9-1.9-1-2.2a7 7 0 0 0 .6-1.4l2.3-.8Z"></path>
+          </svg>
+        </button>
+        <div id="settingsMenu" class="settings-menu hidden" role="menu">
+          <span class="settings-title">Settings</span>
+          <button id="soundToggle" class="menu-gold" type="button" role="menuitem">Sound On</button>
+          <button id="restartButton" class="menu-teal" type="button" role="menuitem">Restart</button>
+          <button id="helpButton" class="menu-teal" type="button" role="menuitem">How to Play</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="status-banner">Roll the cowries</div>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-panel">
+        <div id="boardFrame" class="board-frame">
+          <svg id="boardSvg" viewBox="0 0 640 760" aria-label="Gattabara board"></svg>
+          <div id="boardEffects" class="board-effects"></div>
+        </div>
+      </section>
+
+      <section class="controls-panel">
+        <div class="cowrie-panel">
+          <div id="cowrieTray" class="cowrie-tray" aria-live="polite"></div>
+          <div class="roll-row">
+            <div class="roll-summary">
+              <div id="rollLabel" class="roll-label">Roll the four cowries</div>
+            </div>
+            <div id="rollValue" class="roll-value">-</div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="primaryAction" class="primary-button" type="button">Roll Cowries</button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <div id="rotateOverlay" class="overlay rotate-overlay hidden">
+    <div class="overlay-card compact">
+      <h2>Rotate your phone</h2>
+      <p>For the best experience, play in portrait.</p>
+    </div>
+  </div>
+
+  <div id="startOverlay" class="overlay">
+    <div class="overlay-card start-card">
+      <p class="eyebrow">Traditional Indian race game</p>
+      <h2>Gattabara</h2>
+      <p>Bring all four pieces to the center before your opponent.</p>
+      <div class="overlay-actions">
+        <button id="playButton" class="primary-button" type="button">Play</button>
+        <button id="showHowToButton" class="secondary-button" type="button">How to Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tutorialOverlay" class="overlay hidden">
+    <div class="overlay-card tutorial-card">
+      <h2>How to Play</h2>
+      <div id="tutorialDeck" class="tutorial-deck"></div>
+      <div class="overlay-actions">
+        <button id="tutorialCloseButton" class="primary-button" type="button">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameOverOverlay" class="overlay hidden">
+    <div id="victoryEffects" class="victory-effects" aria-hidden="true"></div>
+    <div class="overlay-card compact">
+      <p class="eyebrow">Game Over</p>
+      <h2 id="gameOverTitle">You Win</h2>
+      <p id="gameOverSubtitle">Bring all four pieces to the center first.</p>
+      <div class="overlay-actions">
+        <button id="playAgainButton" class="primary-button" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="debugPanel" class="debug-panel hidden"></div>
+
+  <script src="game.js?v=20260809-36"></script>
+</body>
+</html>
