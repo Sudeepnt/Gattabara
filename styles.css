@@ -617,6 +617,16 @@ h1 {
   text-shadow: 0 2px 12px rgba(247, 198, 84, 0.24);
 }
 
+.roll-value.roll-human {
+  color: #58c9ff;
+  text-shadow: 0 0 16px rgba(40, 166, 255, 0.64), 0 2px 3px rgba(0, 38, 88, 0.78);
+}
+
+.roll-value.roll-bot {
+  color: #ff9f2f;
+  text-shadow: 0 0 16px rgba(255, 126, 24, 0.6), 0 2px 3px rgba(91, 31, 0, 0.8);
+}
+
 .button-row {
   margin-top: 9px;
 }

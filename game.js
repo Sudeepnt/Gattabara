@@ -480,6 +480,7 @@
         pawnMap: Object.fromEntries(pawns.map((pawn) => [pawn.id, pawn])),
         currentRoll: null,
         lastResolvedRoll: null,
+        lastResolvedPlayerId: null,
         lastRollByPlayer: {
           human: null,
           bot: null
@@ -689,6 +690,7 @@
       this.state.cowrieResults = results;
       this.state.currentRoll = value;
       this.state.lastResolvedRoll = value;
+      this.state.lastResolvedPlayerId = this.state.currentPlayerId;
       this.state.lastRollByPlayer[this.state.currentPlayerId] = value;
       this.state.bonusDrought[this.state.currentPlayerId] = RulesEngine.isBonusRoll(value)
         ? 0
@@ -1069,11 +1071,15 @@
       this.ui.statusBanner.textContent = phaseText;
 
       const visibleRoll = this.state.currentRoll || this.state.lastResolvedRoll;
+      const visibleRollPlayerId = this.state.currentRoll
+        ? this.state.currentPlayerId
+        : this.state.lastResolvedPlayerId;
       this.ui.rollLabel.innerHTML = visibleRoll
         ? this.state.currentRoll
           ? `<strong>${this.state.currentPlayerId === "human" ? "You" : "Bot Bora"}</strong> rolled <strong>${formatRollText(visibleRoll)}</strong>`
           : "Roll the four cowries"
         : "Roll the four cowries";
+      this.ui.rollValue.className = `roll-value ${visibleRollPlayerId ? `roll-${visibleRollPlayerId}` : ""}`.trim();
       this.ui.rollValue.textContent = visibleRoll || "-";
       this.ui.humanRollBadge.textContent = formatRollText(this.state.lastRollByPlayer.human);
       this.ui.botRollBadge.textContent = formatRollText(this.state.lastRollByPlayer.bot);
