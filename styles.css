@@ -644,6 +644,31 @@ h1 {
   box-shadow: 0 14px 28px rgba(216, 146, 46, 0.32), inset 0 2px 0 rgba(255,255,255,0.3);
 }
 
+#primaryAction.action-human {
+  background: linear-gradient(180deg, #54c8ff 0%, #168be0 52%, #0752a9 100%);
+  color: #f5fcff;
+  border: 1px solid rgba(171, 231, 255, 0.68);
+  box-shadow: 0 12px 28px rgba(14, 119, 218, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.34);
+  text-shadow: 0 1px 2px rgba(0, 34, 82, 0.72);
+}
+
+#primaryAction.action-human:not([disabled]) {
+  animation: human-action-ready 1.35s ease-in-out infinite alternate;
+}
+
+#primaryAction.action-bot {
+  background: linear-gradient(180deg, #ffbf4f 0%, #ef7f10 54%, #a63a00 100%);
+  color: #fff8e9;
+  border: 1px solid rgba(255, 213, 135, 0.72);
+  box-shadow: 0 12px 28px rgba(225, 104, 7, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+  text-shadow: 0 1px 2px rgba(93, 28, 0, 0.76);
+}
+
+@keyframes human-action-ready {
+  from { box-shadow: 0 10px 22px rgba(14, 119, 218, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.3); }
+  to { box-shadow: 0 14px 34px rgba(37, 170, 255, 0.62), 0 0 0 3px rgba(87, 195, 255, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.4); }
+}
+
 .secondary-button {
   background: linear-gradient(180deg, rgba(27, 65, 93, 0.96), rgba(12, 39, 61, 0.96));
   color: var(--cream);
@@ -657,6 +682,11 @@ h1 {
 .primary-button[disabled], .secondary-button[disabled] {
   opacity: 0.45;
   cursor: default;
+}
+
+#primaryAction.action-human[disabled],
+#primaryAction.action-bot[disabled] {
+  opacity: 0.86;
 }
 
 .overlay {

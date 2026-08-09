@@ -1077,11 +1077,19 @@
       this.ui.rollValue.textContent = visibleRoll || "-";
       this.ui.humanRollBadge.textContent = formatRollText(this.state.lastRollByPlayer.human);
       this.ui.botRollBadge.textContent = formatRollText(this.state.lastRollByPlayer.bot);
+      const actionTurnClass = this.state.phase === PHASES.START || this.state.phase === PHASES.GAME_OVER
+        ? "action-neutral"
+        : this.state.currentPlayerId === "human" ? "action-human" : "action-bot";
+      this.ui.primaryAction.className = `primary-button ${actionTurnClass}`;
       this.ui.primaryAction.disabled = !(this.state.phase === PHASES.WAITING_FOR_ROLL && this.state.currentPlayerId === "human");
       this.ui.primaryAction.textContent = this.state.phase === PHASES.START ? "Roll Cowries"
         : this.state.phase === PHASES.WAITING_FOR_ROLL && this.state.currentPlayerId === "human"
         ? "Roll Cowries"
-        : this.state.phase === PHASES.CHOOSING_PAWN ? "Tap A Glowing Piece" : this.state.currentPlayerId === "bot" ? "Bot Bora Thinking" : "Wait";
+        : this.state.phase === PHASES.CHOOSING_PAWN ? "Tap A Glowing Piece"
+        : this.state.currentPlayerId === "bot" && this.state.phase === PHASES.ROLLING ? "Bot Bora Rolling"
+        : this.state.currentPlayerId === "bot" && this.state.phase === PHASES.MOVING ? "Bot Bora Moving"
+        : this.state.currentPlayerId === "bot" ? "Bot Bora Thinking"
+        : "Your Move In Progress";
     }
   };
 
