@@ -353,6 +353,12 @@
       this.tone("triangle", 240, 0.16, 0.05, 90);
       setTimeout(() => this.tone("triangle", 320, 0.14, 0.04, 80), 90);
     },
+    thud() {
+      this.noise(0.32, 0.19, 280);
+      this.tone("sine", 92, 0.34, 0.18, -48);
+      this.tone("triangle", 54, 0.42, 0.13, -22);
+      setTimeout(() => this.noise(0.18, 0.08, 620), 45);
+    },
     step() {
       this.tone("sine", 460 + Math.random() * 100, 0.07, 0.028, 70);
       this.noise(0.035, 0.012, 1600);
@@ -508,19 +514,19 @@
     bindEvents() {
       document.getElementById("playButton").addEventListener("click", () => {
         AudioEngine.ensureUnlocked();
-        this.launchUnderwaterIntro();
         this.ui.startOverlay.classList.add("hidden");
         this.startMatch();
+        this.launchGameIntro();
       });
       document.getElementById("showHowToButton").addEventListener("click", () => {
         this.ui.tutorialOverlay.classList.remove("hidden");
       });
       document.getElementById("tutorialCloseButton").addEventListener("click", () => {
         AudioEngine.ensureUnlocked();
-        this.launchUnderwaterIntro();
         this.ui.tutorialOverlay.classList.add("hidden");
         this.ui.startOverlay.classList.add("hidden");
         this.startMatch();
+        this.launchGameIntro();
       });
       document.getElementById("playAgainButton").addEventListener("click", () => {
         this.clearVictoryCelebration();
@@ -585,25 +591,51 @@
     },
 
     launchUnderwaterIntro() {
+      this.ui.underwaterEffects.replaceChildren();
       this.ui.underwaterEffects.classList.remove("intro-current");
       void this.ui.underwaterEffects.offsetWidth;
       this.ui.underwaterEffects.classList.add("intro-current");
 
       for (let i = 0; i < 200; i += 1) {
-        const column = i % 20;
-        const wave = Math.floor(i / 20);
         const bubble = document.createElement("span");
         bubble.className = "intro-bubble";
-        bubble.style.setProperty("--bubble-x", `${2.5 + column * 5 + (Math.random() - 0.5) * 1.6}%`);
-        bubble.style.setProperty("--bubble-size", `${3 + Math.random() * 8}px`);
-        bubble.style.setProperty("--bubble-delay", `${wave * 340 + Math.random() * 30}ms`);
-        bubble.style.setProperty("--bubble-duration", `${3300 + Math.random() * 150}ms`);
-        bubble.style.setProperty("--bubble-drift", `${-3 + Math.random() * 6}px`);
+        const isLarge = Math.random() < 0.78;
+        const size = isLarge ? 30 + Math.random() * 62 : 6 + Math.random() * 22;
+        bubble.style.setProperty("--bubble-x", `${-4 + Math.random() * 108}%`);
+        bubble.style.setProperty("--bubble-y", `${-8 + Math.random() * 54}vh`);
+        bubble.style.setProperty("--bubble-size", `${size.toFixed(1)}px`);
+        bubble.style.setProperty("--bubble-delay", `${Math.random() * 1250}ms`);
+        bubble.style.setProperty("--bubble-duration", `${2800 + Math.random() * 1700}ms`);
+        bubble.style.setProperty("--bubble-drift", `${-120 + Math.random() * 240}px`);
+        bubble.style.setProperty("--bubble-rise", `${-(65 + Math.random() * 90)}vh`);
+        bubble.style.setProperty("--bubble-opacity", `${0.38 + Math.random() * 0.55}`);
         this.ui.underwaterEffects.appendChild(bubble);
-        setTimeout(() => bubble.remove(), 7000);
+        setTimeout(() => bubble.remove(), 6000);
       }
 
-      setTimeout(() => this.ui.underwaterEffects.classList.remove("intro-current"), 6600);
+      setTimeout(() => this.ui.underwaterEffects.classList.remove("intro-current"), 5800);
+    },
+
+    launchGameIntro() {
+      const appShell = document.querySelector(".app-shell");
+      this.ui.boardFrame.classList.remove("board-drop-in");
+      appShell.classList.remove("intro-impact");
+      void this.ui.boardFrame.offsetWidth;
+      this.ui.boardFrame.classList.add("board-drop-in");
+
+      setTimeout(() => {
+        appShell.classList.add("intro-impact");
+        AudioEngine.thud();
+        if (navigator.vibrate) {
+          navigator.vibrate([70, 35, 110]);
+        }
+        this.launchUnderwaterIntro();
+      }, 535);
+
+      setTimeout(() => {
+        this.ui.boardFrame.classList.remove("board-drop-in");
+        appShell.classList.remove("intro-impact");
+      }, 1250);
     },
 
     updateRotateOverlay() {

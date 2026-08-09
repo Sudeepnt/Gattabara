@@ -91,7 +91,7 @@ button {
 .intro-bubble {
   position: absolute;
   left: var(--bubble-x);
-  bottom: -28px;
+  bottom: var(--bubble-y);
   width: var(--bubble-size);
   height: var(--bubble-size);
   border-radius: 50%;
@@ -102,10 +102,10 @@ button {
 }
 
 @keyframes intro-bubble-rise {
-  0% { transform: translate3d(0, 0, 0) scale(0.55); opacity: 0; }
-  12% { opacity: 0.9; }
+  0% { transform: translate3d(0, 0, 0) scale(0.35); opacity: 0; }
+  12% { opacity: var(--bubble-opacity); }
   70% { opacity: 0.78; }
-  100% { transform: translate3d(var(--bubble-drift), -102vh, 0) scale(1.08); opacity: 0; }
+  100% { transform: translate3d(var(--bubble-drift), var(--bubble-rise), 0) scale(1.08); opacity: 0; }
 }
 
 .fabric-glow::before {
@@ -383,6 +383,39 @@ h1 {
   border-radius: 34px;
   overflow: hidden;
   filter: drop-shadow(var(--shadow));
+}
+
+.board-frame.board-drop-in {
+  animation: board-drop-in 920ms cubic-bezier(0.16, 0.78, 0.25, 1) both;
+  transform-origin: 50% 100%;
+}
+
+@keyframes board-drop-in {
+  0% { transform: translate3d(0, -115vh, 0) rotate(-2deg); opacity: 0; }
+  58% { transform: translate3d(0, 15px, 0) rotate(0.45deg) scaleY(0.98); opacity: 1; }
+  70% { transform: translate3d(0, -10px, 0) rotate(-0.2deg) scaleY(1.01); }
+  82% { transform: translate3d(0, 5px, 0) rotate(0.1deg) scaleY(0.995); }
+  100% { transform: translate3d(0, 0, 0) rotate(0) scale(1); opacity: 1; }
+}
+
+.app-shell.intro-impact {
+  animation: intro-impact-shake 620ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes intro-impact-shake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+  12% { transform: translate3d(-10px, 7px, 0) rotate(-0.5deg); }
+  25% { transform: translate3d(9px, -5px, 0) rotate(0.45deg); }
+  40% { transform: translate3d(-7px, 4px, 0) rotate(-0.3deg); }
+  58% { transform: translate3d(5px, -3px, 0) rotate(0.2deg); }
+  76% { transform: translate3d(-3px, 2px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-frame.board-drop-in,
+  .app-shell.intro-impact {
+    animation-duration: 1ms;
+  }
 }
 
 .board-frame::before {
